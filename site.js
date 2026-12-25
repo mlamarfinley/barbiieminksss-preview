@@ -38,6 +38,29 @@ if (dlg) {
   dlg.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 60) go(d < 0 ? 1 : -1); }, { passive: true });
 }
 
+// Rolling gallery on the front page: a fresh order each visit, swipeable, and it rests when someone is using it
+const strip = $('.strip');
+if (strip) {
+  const items = [...strip.children]; for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+  const copies = items.map(a => { const c = a.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); return c; });
+  strip.replaceChildren(...items, ...copies);
+  const btn = $('.roll'), calm = matchMedia('(prefers-reduced-motion: reduce)'); let on = !calm.matches, held = false, seen = false, rest = 0, last = 0, x = 0;
+  const label = () => { btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-label', on ? 'Pause the rolling photos' : 'Play the rolling photos'); }; btn.removeAttribute('aria-pressed'); btn.hidden = false; label();
+  btn.onclick = () => { on = !on; label(); };
+  strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; }); strip.addEventListener('pointerleave', () => held = false);
+  strip.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) rest = Infinity; }); strip.addEventListener('focusout', () => rest = 0);
+  for (const t of ['touchstart', 'touchmove', 'touchend', 'wheel']) strip.addEventListener(t, () => rest = performance.now() + 1800, { passive: true });
+  new IntersectionObserver(e => seen = e[0].isIntersecting).observe(strip);
+  const tick = now => {
+    const dt = Math.min(50, now - last), half = copies[0].offsetLeft - items[0].offsetLeft; last = now;
+    if (Math.abs(strip.scrollLeft - x) > 2) x = strip.scrollLeft; // someone swiped
+    if (on && !held && seen && now > rest) x += dt * .038;
+    if (x >= half) x -= half; if (Math.abs(strip.scrollLeft - x) >= .5) strip.scrollLeft = x;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 // Reviews the artist has approved join the five that came from GlossGenius
 export const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 export const stars = n => { const s = el('span', 'stars'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${n} out of 5 stars`); s.append('★'.repeat(n)); if (n < 5) s.append(el('i', '', '★'.repeat(5 - n))); return s; };
