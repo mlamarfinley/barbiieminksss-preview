@@ -1,3 +1,7 @@
+/* The two web fonts live in ./fonts, so nothing is fetched from another company. Macs and iPhones use their own Didot and Snell Roundhand first. */
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bodoni-moda-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/bodoni-moda-400-italic-latin.woff2) format("woff2")}
+@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pinyon-script-400-latin.woff2) format("woff2")}
 /* One design unit = 1px of the approved 1360-wide (desktop) or 402-wide (phone) picture. */
 :root{--u:min(1px,calc(100vw/1360));--bg:#431626;--wine:#591d32;--plum:#2e0d19;--blush:#f6e1e4;--rose:#f3becb;--ivory:#fffbf8;--ink:#361724;--deep:#85591f;--mute:#73505d;--soft:#563746;--hair:#e6cdb4;
 --gold:linear-gradient(105deg,#cda268,#e9cfa0 20%,#d9b47c 38%,#f6e6c6 54%,#dbb681 72%,#edd6ac 88%,#cba067);--line:#d9b783;
