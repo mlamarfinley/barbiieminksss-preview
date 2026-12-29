@@ -166,3 +166,10 @@ dialog.look[open]{animation:fade .25s ease-out}
 .home .hero .in>.cta{gap:26px;margin-top:14px}
 .visit .in{grid-template-columns:1fr}.visit .me{width:min(72%,300px)}
 }
+
+/* from her GlossGenius site: Instagram in the top bar on every page, and how to pay next to the hours */
+.top nav a.mob{display:none}.igtop{display:grid;place-items:center;width:44px;height:44px;margin-right:14px;color:var(--wine);border-radius:50%;transition:background-color .2s}.igtop:hover{background:var(--blush)}
+.top nav a:last-child{margin-right:clamp(10px,calc(var(--u)*22),22px)}
+.visit address{margin-bottom:10px}.visit .pay{margin-bottom:28px;color:var(--rose);font-size:16px}.visit .where .link{display:inline-block;margin:22px 0 0}
+@media(max-width:899px){.igtop{display:none}.top nav a.mob{display:block}.visit .where .link{display:table;margin:22px auto 0}}
+@media(max-width:899px){.top nav a:last-child{margin-right:0}}
